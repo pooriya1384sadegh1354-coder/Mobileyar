@@ -1,34 +1,161 @@
-<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>موبایل‌یار | دستیار هوشمند</title><style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 10% 10%,#1e5273,transparent 45%),linear-gradient(145deg,#10192f,#162e49);font-family:Tahoma,Arial,sans-serif;color:#eaf3ff;padding:24px} .app{max-width:980px;margin:auto;border:1px solid #ffffff25;border-radius:26px;overflow:hidden;background:#13243a;box-shadow:0 20px 70px #0005}header{padding:24px;background:linear-gradient(110deg,#124966,#1c3c68 60%,#302b65);display:flex;align-items:center;gap:15px}.logo{width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,#35d5c7,#4488ff);display:grid;place-items:center;box-shadow:0 5px 20px #00d9d344;font-size:30px}h1{font-size:clamp(20px,4vw,30px);margin:0 0 7px}header p{margin:0;color:#c5ddf6;font-size:13px}.status{display:inline-block;width:9px;height:9px;background:#4cf0b2;border-radius:50%;box-shadow:0 0 10px #4cf0b2;margin-left:5px}.layout{display:grid;grid-template-columns:210px minmax(0,1fr)}aside{background:#101e31;padding:18px;border-left:1px solid #ffffff15}aside h2{font-size:15px;margin:0 0 12px;color:#8ce8e2}.topics{display:flex;flex-direction:column;gap:8px}button{font-family:inherit;cursor:pointer;border:0;color:inherit}button:focus-visible,input:focus-visible{outline:2px solid #67e8f9;outline-offset:2px}.topic{background:#213650;text-align:right;padding:10px 12px;border-radius:10px;font-size:13px}.topic:hover{background:#315272}.main{min-width:0;background:#192b42}.bar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #ffffff18;font-size:13px;color:#b8cce1}.clear{background:#ffffff12;border:1px solid #ffffff20;border-radius:9px;padding:7px 10px;font-size:12px}#chat{height:420px;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth}.msg{padding:12px 15px;border-radius:16px;max-width:90%;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}.bot{background:#263e59;align-self:flex-start;border:1px solid #ffffff13;border-top-right-radius:4px}.user{background:linear-gradient(120deg,#2467bd,#187d9e);align-self:flex-end;border-bottom-left-radius:4px}.name{font-size:11px;color:#9be9e3;font-weight:bold;display:block;margin-bottom:4px}.user .name{color:#d5efff}.suggest{display:flex;gap:7px;flex-wrap:wrap;padding:10px 16px}.chip{background:#243c57;border:1px solid #45617d;color:#dcecff;font-size:12px;padding:7px 10px;border-radius:20px}.chip:hover,.clear:hover{background:#36536e}form{display:flex;gap:8px;padding:14px 16px;border-top:1px solid #ffffff18}input{flex:1;min-width:0;border:1px solid #47627e;background:#101e31;color:white;border-radius:12px;padding:12px;font:inherit}input::placeholder{color:#a8bdd3}.send{background:linear-gradient(120deg,#18a9a2,#2879d8);border-radius:12px;padding:0 18px;font-weight:bold}footer{text-align:center;color:#a7bbd0;font-size:11px;padding:12px;border-top:1px solid #ffffff15}@media(max-width:680px){body{padding:8px}.layout{grid-template-columns:1fr}aside{border-left:0;padding:10px 14px}aside h2{font-size:12px;margin:0 0 6px}.topics{flex-direction:row;flex-wrap:wrap;gap:5px}.topic{padding:6px 9px;font-size:11px}header{padding:15px}.logo{width:45px;height:45px;font-size:24px}#chat{height:42vh;min-height:230px;padding:12px}.app{border-radius:18px}}
-</style></head><body><main class="app"><header><div class="logo">📱</div><div><h1>موبایل‌یار</h1><p><span class="status"></span>دستیار هوشمند تعمیرات موبایل | نسخه آموزشی</p></div></header><div class="layout"><aside><h2>موضوعات آموزشی</h2><div class="topics" id="topics"></div></aside><section class="main"><div class="bar"><span>💬 گفت‌وگو با دستیار</span><button class="clear" id="clear" type="button">پاک کردن گفتگو</button></div><section id="chat" aria-live="polite"></section><div class="suggest" id="suggest"></div><form id="form"><input id="question" placeholder="سؤال خود را بنویسید..." autocomplete="off" required><button class="send" type="submit">ارسال ←</button></form></section></div><footer>پروژه برنامه‌نویسی موبایل ۱ | ارائه‌دهنده: پوریا صادق زاده | استاد: ملکشاهی</footer></main><script>
-// پایگاه دانش رایگان و آفلاین
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b32">
+<title>موبایل‌یار | دستیار آموزشی تعمیرات موبایل</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1426;--panel:#14243b;--panel2:#1b304b;--line:#ffffff20;--muted:#a9bfd5;--cyan:#5eead4;--blue:#3988e8}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:20px;background:radial-gradient(circle at 12% 8%,#174b65 0,transparent 34%),radial-gradient(circle at 90% 90%,#30265d 0,transparent 35%),var(--bg);font-family:Tahoma,Arial,sans-serif;color:#eef6ff}
+button,input{font:inherit}
+button{cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.app{max-width:1080px;margin:auto;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--panel);box-shadow:0 24px 80px #0007}
+header{display:flex;align-items:center;gap:15px;padding:23px;background:linear-gradient(115deg,#124d61,#1d3d6c 62%,#332b65)}
+.logo{width:58px;height:58px;flex:none;border-radius:18px;display:grid;place-items:center;font-size:30px;background:linear-gradient(135deg,#35d5c7,#4488ff);box-shadow:0 8px 24px #00d9c344}
+h1{font-size:clamp(21px,4vw,30px);margin:0 0 7px}
+header p{margin:0;color:#d0e5f7;font-size:13px;line-height:1.8}
+.status{display:inline-block;width:8px;height:8px;background:#4cf0b2;border-radius:50%;margin-left:7px;box-shadow:0 0 10px #4cf0b2}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr)}
+aside{padding:18px;background:#101e31;border-left:1px solid var(--line)}
+aside h2{font-size:15px;color:var(--cyan);margin:0 0 12px}
+.topics{display:grid;gap:8px}
+.topic{width:100%;text-align:right;background:#203650;border:1px solid transparent;padding:10px 12px;border-radius:11px;font-size:13px;transition:.18s}
+.topic:hover,.topic.active{background:#294b68;border-color:#5eead455}
+.aside-note{font-size:11px;line-height:1.9;color:var(--muted);margin:16px 2px 0}
+.main{min-width:0;background:#172a42}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;color:#c5d8eb}
+.clear{background:#ffffff10;border:1px solid var(--line);border-radius:9px;padding:8px 11px;font-size:12px}
+.clear:hover{background:#ffffff20}
+#chat{height:440px;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:13px;scroll-behavior:smooth}
+.msg{max-width:92%;padding:12px 15px;border-radius:16px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+.bot{align-self:flex-start;background:#263f5b;border:1px solid #ffffff13;border-top-right-radius:4px}
+.user{align-self:flex-end;background:linear-gradient(120deg,#2467bd,#187d9e);border-bottom-left-radius:4px}
+.name{display:block;font-size:11px;color:#9be9e3;font-weight:bold;margin-bottom:4px}
+.user .name{color:#d5efff}
+.suggest-wrap{padding:10px 16px 13px;border-top:1px solid #ffffff12}
+.suggest-title{font-size:11px;color:var(--muted);margin:0 0 9px}
+.suggest{display:flex;gap:7px;flex-wrap:wrap}
+.chip{background:#243c57;border:1px solid #45617d;color:#e0efff;font-size:12px;padding:7px 10px;border-radius:20px}
+.chip:hover{background:#36536e}
+form{display:flex;gap:8px;padding:14px 16px;border-top:1px solid var(--line)}
+input{flex:1;min-width:0;border:1px solid #47627e;background:#0e1b2d;color:white;border-radius:12px;padding:13px;font-size:14px}
+input::placeholder{color:#9db2c9}
+.send{background:linear-gradient(120deg,#18a9a2,#2879d8);border-radius:12px;padding:0 19px;font-weight:bold;border:0}
+.send:hover{filter:brightness(1.12)}
+footer{text-align:center;color:#a7bbd0;font-size:11px;line-height:2;padding:12px;border-top:1px solid var(--line)}
+@media(max-width:700px){body{padding:8px}.app{border-radius:18px}.layout{grid-template-columns:1fr}aside{border-left:0;border-bottom:1px solid var(--line);padding:12px 14px}aside h2{font-size:12px;margin-bottom:8px}.topics{display:flex;flex-wrap:wrap;gap:6px}.topic{width:auto;padding:7px 9px;font-size:11px}.aside-note{display:none}header{padding:15px}.logo{width:46px;height:46px;font-size:24px}#chat{height:43vh;min-height:260px;padding:13px}.msg{max-width:96%;font-size:13px}.bar{padding:10px 12px}form{padding:11px 12px}.send{padding:0 14px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="app">
+<header>
+<div class="logo" aria-hidden="true">📱</div>
+<div><h1>موبایل‌یار</h1><p><span class="status"></span>دستیار آموزشی تعمیرات موبایل · فعال به‌صورت آفلاین</p></div>
+</header>
+<div class="layout">
+<aside>
+<h2>موضوعات آموزشی</h2>
+<div class="topics" id="topics"></div>
+<p class="aside-note">یک موضوع را انتخاب کن یا سؤال خودت را در کادر پایین بنویس. پاسخ‌ها از پایگاه دانش داخلی برنامه هستند.</p>
+</aside>
+<section class="main" aria-label="گفت‌وگو">
+<div class="bar"><span>💬 گفت‌وگو با موبایل‌یار</span><button class="clear" id="clear" type="button">گفت‌وگوی جدید ↺</button></div>
+<section id="chat" role="log" aria-live="polite" aria-relevant="additions"></section>
+<div class="suggest-wrap"><p class="suggest-title">سؤال‌های پیشنهادی</p><div class="suggest" id="suggest"></div></div>
+<form id="form"><input id="question" type="text" placeholder="مثلاً چرا گوشی شارژ نمی‌شود؟" autocomplete="off" aria-label="سؤال شما" required><button class="send" type="submit">ارسال ←</button></form>
+</section>
+</div>
+<footer>پروژه برنامه‌نویسی موبایل ۱ | ارائه‌دهنده: پوریا صادق زاده | استاد: ملکشاهی<br>نسخه آفلاین · بدون نیاز به API یا کلید دسترسی</footer>
+</main>
+<script>
+'use strict';
+// پایگاه دانش داخلی؛ برنامه برای اجرا به اینترنت یا API نیاز ندارد.
 const database = [
-{keys:['باتری','باطری','شارژدهی','شارژ نگه'],answer:'کاهش شارژدهی می‌تواند به دلیل فرسودگی باتری، مصرف زیاد برنامه‌ها یا تنظیمات نمایشگر باشد. ابتدا مصرف باتری را در تنظیمات بررسی کنید. اگر باتری باد کرده است، استفاده را متوقف کرده و به تعمیرکار مراجعه کنید.'},
-{keys:['شارژ نمی','شارژ نش','شارژر','شارژ شدن','سوکت شارژ','شارژ نمیگیره'],answer:'برای مشکل شارژ، ابتدا کابل، آداپتور و پریز را با نمونه سالم بررسی کنید. درگاه شارژ را از نظر وجود گردوغبار بررسی کنید و از وارد کردن اجسام فلزی به آن خودداری کنید. در صورت ادامه مشکل به تعمیرکار مراجعه کنید.'},
-{keys:['ال سی دی','lcd','نمایشگر','صفحه سیاه','صفحه نمایش','صفحه شکسته'],answer:'LCD یا نمایشگر وظیفه نمایش تصویر را دارد. سیاه شدن یا خطوط تصویر می‌تواند ناشی از خرابی نمایشگر، اتصال نامناسب یا مشکل برد باشد. قبل از تعویض قطعه، دستگاه باید بررسی شود.'},
-{keys:['تاچ','touch','لمس'],answer:'تاچ وظیفه تشخیص لمس را دارد. اگر لمس کار نمی‌کند، ابتدا گوشی را راه‌اندازی مجدد کنید و محافظ صفحه را بررسی کنید. در صورت ادامه مشکل، نمایشگر و اتصالات آن باید توسط تعمیرکار بررسی شوند.'},
-{keys:['برد','مادربرد','motherboard'],answer:'برد اصلی یا مادربرد محل قرارگیری پردازنده، حافظه و مدارهای مختلف گوشی است. خرابی برد ممکن است باعث روشن نشدن یا اختلال در عملکرد دستگاه شود. بررسی تخصصی برد را به تعمیرکار بسپارید.'},
-{keys:['دوربین','camera'],answer:'اگر دوربین باز نمی‌شود، ابتدا گوشی را ری‌استارت کنید و مجوز دسترسی برنامه به دوربین را بررسی کنید. اگر مشکل در همه برنامه‌ها باقی ماند، ماژول دوربین و اتصالات آن نیاز به بررسی دارند.'},
-{keys:['اسپیکر','بلندگو','صدا','speaker'],answer:'برای مشکل صدا، میزان صدا، حالت بی‌صدا و اتصال بلوتوث را بررسی کنید. خروجی اسپیکر را از نظر گرفتگی ظاهری بررسی کنید. در صورت تداوم مشکل، اسپیکر و مدار صوتی باید بررسی شوند.'},
-{keys:['میکروفون','میکروفن','microphone'],answer:'برای بررسی میکروفون، با برنامه ضبط صدا یک فایل کوتاه ضبط کنید. مجوز میکروفون و اتصال هندزفری را بررسی کنید. اگر صدا ضبط نشد، بررسی تخصصی لازم است.'},
-{keys:['آب خوردگی','آبخوردگی','خیس','آب خورده','رطوبت'],answer:'اگر گوشی خیس شده است، آن را خاموش کنید و به شارژ نزنید. از سشوار، حرارت و برنج استفاده نکنید. برای بررسی و خشک‌سازی ایمن به تعمیرکار مراجعه کنید.'},
-{keys:['داغ','گرم','حرارت'],answer:'گرم شدن گوشی هنگام بازی یا شارژ ممکن است طبیعی باشد، اما گرمای شدید نیاز به بررسی دارد. استفاده را متوقف کنید، گوشی را از شارژ جدا کنید و اجازه دهید در محیط خنک شود.'},
-{keys:['روشن نمی','روشن نش','خاموش','بوت','boot'],answer:'برای روشن نشدن گوشی، ابتدا شارژر و کابل سالم را امتحان کنید و روش راه‌اندازی مجدد مخصوص مدل گوشی را بررسی کنید. اگر مشکل باقی ماند، باتری و برد باید توسط تعمیرکار بررسی شوند.'},
-{keys:['مولتی متر','مولتیمتر','multimeter'],answer:'مولتی‌متر ابزاری برای اندازه‌گیری ولتاژ، مقاومت و پیوستگی است. در حالت مقاومت یا بوق، مدار باید بدون برق باشد. اندازه‌گیری روی برد گوشی نیاز به آموزش و رعایت ایمنی دارد.'},
-{keys:['هویه','لحیم','solder'],answer:'هویه ابزاری برای اتصال قطعات با لحیم است. هنگام کار باید از تهویه مناسب، سطح مقاوم به حرارت و تجهیزات ایمنی استفاده شود. تمرین روی برد آموزشی و زیر نظر استاد انجام شود.'},
-{keys:['فلت','flex'],answer:'فلت یک کابل انعطاف‌پذیر است که قطعاتی مانند نمایشگر، دوربین و دکمه‌ها را به برد متصل می‌کند. آسیب فلت یا اتصال نامناسب آن می‌تواند باعث اختلال عملکرد شود.'},
-{keys:['اثر انگشت','اثرانگشت','fingerprint'],answer:'برای مشکل حسگر اثر انگشت، ابتدا سطح حسگر و تنظیمات را بررسی کنید و اثر انگشت را دوباره ثبت کنید. اگر مشکل پس از تعویض نمایشگر ایجاد شده، سازگاری قطعه و کالیبراسیون باید بررسی شود.'},
-{keys:['سیم کارت','سیمکارت','sim','آنتن'],answer:'برای مشکل آنتن، حالت پرواز، فعال بودن سیم‌کارت و پوشش شبکه را بررسی کنید. سیم‌کارت را در گوشی دیگری امتحان کنید. اگر مشکل از گوشی بود، بررسی تخصصی لازم است.'},
-{keys:['حافظه','memory','فضای ذخیره'],answer:'حافظه داخلی محل ذخیره برنامه‌ها و فایل‌هاست. پر شدن حافظه می‌تواند باعث کندی گوشی شود. از تنظیمات، فضای ذخیره‌سازی را بررسی کنید و فایل‌های غیرضروری را با احتیاط حذف کنید.'},
-{keys:['نرم افزار','نرم‌افزار','سخت افزار','سخت‌افزار','software','hardware'],answer:'سخت‌افزار قطعات فیزیکی گوشی مانند باتری و نمایشگر است. نرم‌افزار شامل سیستم‌عامل و برنامه‌هاست. بعضی مشکلات ممکن است نرم‌افزاری یا سخت‌افزاری باشند.'}
+{keys:['باتری','باطری','شارژدهی','شارژ نگه','زود خالی'],answer:'کاهش شارژدهی می‌تواند به فرسودگی باتری، مصرف زیاد برنامه‌ها یا تنظیمات نمایشگر مربوط باشد.\n۱) بخش مصرف باتری را در تنظیمات بررسی کن.\n۲) برنامه‌های پرمصرفِ غیرضروری را ببند یا محدود کن.\n۳) اگر باتری باد کرده یا گوشی بیش از حد داغ می‌شود، استفاده از آن را متوقف کن و به تعمیرکار مراجعه کن.'},
+{keys:['شارژ نمی','شارژ نش','شارژر','شارژ شدن','سوکت شارژ','شارژ نمیگیره','درگاه شارژ'],answer:'برای عیب‌یابی شارژ نشدن گوشی:\n۱) کابل، آداپتور و پریز سالم دیگری را امتحان کن.\n۲) گوشی را یک‌بار راه‌اندازی مجدد کن.\n۳) درگاه شارژ را فقط از نظر گردوغبار و آسیب ظاهری بررسی کن؛ جسم فلزی داخل آن نبر.\nاگر مشکل ادامه داشت، درگاه شارژ، باتری و مدار شارژ باید بررسی شوند.'},
+{keys:['ال سی دی','lcd','نمایشگر','صفحه سیاه','صفحه نمایش','صفحه شکسته','خط روی صفحه'],answer:'LCD یا نمایشگر وظیفه نمایش تصویر را دارد. سیاه شدن صفحه، لکه یا خطوط می‌تواند به خرابی نمایشگر، اتصال نامناسب یا مشکل برد مربوط باشد. قبل از تعویض قطعه، دستگاه باید از نظر تصویر و اتصالات بررسی شود.'},
+{keys:['تاچ','touch','لمس','لمس کار'],answer:'تاچ وظیفه تشخیص لمس را دارد. اگر لمس درست کار نمی‌کند، گوشی را راه‌اندازی مجدد کن و محافظ صفحه را بررسی کن. اگر فقط بخشی از صفحه مشکل دارد یا ایراد بعد از ضربه و تعویض نمایشگر ایجاد شده، نمایشگر و اتصالات آن باید بررسی شوند.'},
+{keys:['برد','مادربرد','motherboard','مین برد'],answer:'برد اصلی یا مادربرد محل ارتباط قطعات و مدارهای مهم گوشی است. خرابی آن ممکن است باعث روشن نشدن، شارژ نشدن یا اختلال‌های مختلف شود. تشخیص خرابی برد به ابزار و مهارت تخصصی نیاز دارد.'},
+{keys:['دوربین','camera','عکس نمیگیره'],answer:'اگر دوربین باز نمی‌شود یا تصویر ندارد:\n۱) گوشی را راه‌اندازی مجدد کن.\n۲) مجوز دوربین برنامه را بررسی کن.\n۳) دوربین را در یک برنامه دیگر امتحان کن.\nاگر مشکل در همه برنامه‌ها باقی ماند، ماژول دوربین و اتصالات آن باید بررسی شوند.'},
+{keys:['اسپیکر','بلندگو','صدا','speaker','صدای گوشی'],answer:'برای مشکل صدا، میزان صدا، حالت بی‌صدا و اتصال بلوتوث را بررسی کن. پخش صدا با هدفون و بدون هدفون را مقایسه کن. اگر فقط بلندگوی گوشی مشکل دارد، قطعه و مسیر صوتی باید بررسی شوند.'},
+{keys:['میکروفون','میکروفن','microphone','صدای من نمی'],answer:'برای بررسی میکروفون، با برنامه ضبط صدا یک فایل کوتاه ضبط کن و مجوز میکروفون را بررسی کن. اتصال هندزفری را هم قطع کن. اگر صدا در چند برنامه ضبط نمی‌شود، میکروفون و اتصالات آن نیاز به بررسی دارند.'},
+{keys:['آب خوردگی','آبخوردگی','خیس','آب خورده','رطوبت'],answer:'اگر گوشی خیس شده است، آن را خاموش کن و به شارژ نزن. از سشوار، حرارت یا قرار دادن گوشی در برنج استفاده نکن. برای بررسی و پاک‌سازی ایمن، هرچه زودتر به تعمیرکار متخصص مراجعه کن.'},
+{keys:['داغ','گرم','حرارت','داغ شدن'],answer:'گرم شدن هنگام بازی یا شارژ ممکن است رخ دهد، اما گرمای شدید یا غیرعادی را جدی بگیر. برنامه سنگین را ببند، گوشی را از شارژ جدا کن و در محیط خنک قرار بده. اگر گرما ادامه دارد، دستگاه باید بررسی شود.'},
+{keys:['روشن نمی','روشن نش','خاموش','بوت','boot','بالا نمیاد'],answer:'برای گوشی که روشن نمی‌شود:\n۱) با کابل و شارژر سالم، مدتی آن را شارژ کن.\n۲) روش راه‌اندازی اجباری مخصوص مدل گوشی را از راهنمای سازنده بررسی کن.\n۳) اگر همچنان روشن نشد، باتری، دکمه پاور و برد باید توسط تعمیرکار بررسی شوند.'},
+{keys:['مولتی متر','مولتیمتر','multimeter'],answer:'مولتی‌متر ابزاری برای اندازه‌گیری کمیت‌هایی مانند ولتاژ، مقاومت و پیوستگی مدار است. برای اندازه‌گیری مقاومت یا تست بوق، مدار باید بدون برق باشد. کار روی برد گوشی به آموزش، انتخاب حالت صحیح دستگاه و رعایت ایمنی نیاز دارد.'},
+{keys:['هویه','لحیم','solder'],answer:'هویه ابزاری برای گرم‌کردن محل اتصال و ذوب لحیم است. هنگام کار باید تهویه مناسب، پایه هویه و سطح مقاوم به حرارت وجود داشته باشد. تمرین لحیم‌کاری بهتر است ابتدا روی برد آموزشی و زیر نظر فرد باتجربه انجام شود.'},
+{keys:['فلت','flex','کابل فلت'],answer:'فلت یک کابل انعطاف‌پذیر است که قطعاتی مانند نمایشگر، دوربین و دکمه‌ها را به برد متصل می‌کند. پارگی، تاخوردگی یا اتصال نامناسب فلت می‌تواند باعث از کار افتادن همان قطعه شود.'},
+{keys:['اثر انگشت','اثرانگشت','fingerprint'],answer:'برای مشکل حسگر اثر انگشت، ابتدا سطح حسگر و تنظیمات را بررسی کن و در صورت امکان اثر انگشت را دوباره ثبت کن. اگر مشکل بعد از تعویض نمایشگر ایجاد شده، سازگاری قطعه، اتصالات و نیاز به کالیبراسیون باید بررسی شوند.'},
+{keys:['سیم کارت','سیمکارت','sim','آنتن','آنتن دهی','شبکه'],answer:'برای مشکل آنتن یا شناسایی سیم‌کارت، حالت پرواز را یک‌بار روشن و خاموش کن، سیم‌کارت را در دستگاه دیگری امتحان کن و تنظیمات شبکه را بررسی کن. اگر مشکل فقط روی همین گوشی است، خشاب، اتصالات آنتن و بخش شبکه باید بررسی شوند.'},
+{keys:['حافظه','memory','فضای ذخیره','پر شده'],answer:'حافظه داخلی محل ذخیره برنامه‌ها و فایل‌هاست. پر شدن آن می‌تواند باعث کندی یا خطا شود. از تنظیمات، فضای ذخیره‌سازی را بررسی کن و پس از تهیه نسخه پشتیبان، فایل‌های غیرضروری را پاک کن.'},
+{keys:['نرم افزار','نرم‌افزار','سخت افزار','سخت‌افزار','software','hardware'],answer:'سخت‌افزار شامل قطعات فیزیکی مثل باتری، نمایشگر و برد است. نرم‌افزار شامل سیستم‌عامل و برنامه‌هاست. بعضی ایرادها ممکن است نرم‌افزاری یا سخت‌افزاری باشند؛ برای تشخیص، باید نشانه‌ها و زمان شروع مشکل بررسی شود.'},
+{keys:['کند','هنگ','لگ','سرعت گوشی'],answer:'کندی گوشی می‌تواند به کمبود فضای ذخیره‌سازی، برنامه‌های سنگین یا قدیمی بودن نرم‌افزار مربوط باشد. گوشی را راه‌اندازی مجدد کن، فضای خالی را بررسی و برنامه‌ها را به‌روز کن. قبل از بازنشانی کارخانه‌ای حتماً نسخه پشتیبان بگیر.'},
+{keys:['وای فای','wifi','وایفای','اینترنت وصل'],answer:'برای مشکل Wi‑Fi، مودم و گوشی را یک‌بار راه‌اندازی مجدد کن، اتصال به شبکه را حذف و دوباره برقرار کن و بررسی کن دستگاه‌های دیگر به همان شبکه وصل می‌شوند یا نه. اگر فقط گوشی مشکل دارد، تنظیمات شبکه را بررسی کن.'},
+{keys:['بلوتوث','bluetooth'],answer:'برای مشکل بلوتوث، بلوتوث را خاموش و روشن کن، دستگاه مقصد را در حالت اتصال قرار بده و اتصال قبلی را حذف و دوباره جفت‌سازی کن. فاصله و شارژ دستگاه جانبی را هم بررسی کن.'},
+{keys:['ریست فکتوری','بازگشت کارخانه','تنظیمات کارخانه'],answer:'بازنشانی کارخانه‌ای اطلاعات و تنظیمات کاربر را پاک می‌کند. قبل از انجام آن از اطلاعات مهم نسخه پشتیبان بگیر و مطمئن شو اطلاعات حساب‌های موردنیاز را داری. اگر هدف فقط رفع یک ایراد است، ابتدا راهکارهای ساده‌تر را امتحان کن.'}
 ];
-
-const chat=document.getElementById('chat'), input=document.getElementById('question');
-function normalize(s){return s.toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\u200c\u200f]/g,' ').replace(/\s+/g,' ').trim()}
-function addMessage(message,type){const el=document.createElement('div');el.className='msg '+type;const label=document.createElement('span');label.className='name';label.textContent=type==='bot'?'🤖 موبایل‌یار':'👤 شما';el.appendChild(label);el.appendChild(document.createTextNode(message));chat.appendChild(el);chat.scrollTop=chat.scrollHeight}
-function reply(question){const q=normalize(question);if(/^(سلام|درود|hello|hi)[!؟? .]*$/.test(q))return 'سلام! درباره تعمیرات موبایل چه سؤالی دارید؟';if(q.includes('راهنما')||q.includes('چه سوال'))return 'درباره باتری، شارژ، تاچ، LCD، برد، دوربین، صدا، فلت و دیگر موضوعات پایه سؤال بپرسید.';let best=null,score=0;for(const item of database){let s=0;for(const key of item.keys){const k=normalize(key);if(q.includes(k))s+=k.length}if(s>score){score=s;best=item}}return best?best.answer:'پاسخ این سؤال در پایگاه دانش من نیست. درباره باتری، شارژ، تاچ، LCD یا برد سؤال کنید.'}
-function send(q){q=q.trim();if(!q)return;addMessage(q,'user');addMessage(reply(q),'bot');input.value='';input.focus()}
-function welcome(){chat.innerHTML='';addMessage('سلام! به موبایل‌یار خوش آمدید. از موضوعات آموزشی انتخاب کنید یا سؤال خود را بنویسید.','bot')}
-document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();send(input.value)});document.getElementById('clear').onclick=welcome;
-for(const [label,q] of [['🔋 باتری','چرا باتری شارژ نگه نمی دارد؟'],['🔌 شارژ','چرا گوشی شارژ نمی شود؟'],['📱 نمایشگر','LCD چیست؟'],['👆 تاچ','چرا تاچ کار نمی کند؟'],['📷 دوربین','مشکل دوربین چیست؟'],['🛠 ابزار','مولتی متر چیست؟'],['💧 آب خوردگی','گوشی آب خورده چه کنیم؟']]){const b=document.createElement('button');b.type='button';b.className='topic';b.textContent=label;b.onclick=()=>send(q);document.getElementById('topics').appendChild(b)}
-for(const q of ['گوشی چرا داغ می شود؟','فلت چیست؟','اثر انگشت کار نمی کند']){const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=q;b.onclick=()=>send(q);document.getElementById('suggest').appendChild(b)}welcome();</script></body></html>
+const topics=[
+['🔋 باتری','چرا باتری گوشی زود خالی می‌شود؟'],
+['🔌 شارژ','چرا گوشی شارژ نمی‌شود؟'],
+['🖥 نمایشگر','LCD چیست؟'],
+['👆 تاچ','چرا تاچ کار نمی‌کند؟'],
+['📷 دوربین','دوربین گوشی کار نمی‌کند'],
+['🔊 صدا','چرا صدای اسپیکر قطع شده؟'],
+['💧 آب‌خوردگی','اگر گوشی آب خورد چه کنیم؟'],
+['🧰 ابزار','مولتی‌متر چیست؟'],
+['📡 آنتن','چرا گوشی آنتن ندارد؟'],
+['📶 وای‌فای','چرا وای‌فای وصل نمی‌شود؟']
+];
+const chat=document.getElementById('chat');
+const input=document.getElementById('question');
+function normalize(value){
+ return value.toLocaleLowerCase('fa').replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\u200c\u200f]/g,' ').replace(/[؟?!،,.:؛]/g,' ').replace(/\s+/g,' ').trim();
+}
+function addMessage(message,type){
+ const el=document.createElement('div');el.className='msg '+type;
+ const label=document.createElement('span');label.className='name';label.textContent=type==='bot'?'🤖 موبایل‌یار':'👤 شما';
+ el.appendChild(label);el.appendChild(document.createTextNode(message));chat.appendChild(el);chat.scrollTop=chat.scrollHeight;
+}
+function reply(question){
+ const q=normalize(question);
+ if(/^(سلام|درود|hi|hello|وقت بخیر)$/.test(q))return 'سلام! خوش آمدی 🌱\nمن موبایل‌یار هستم. می‌توانی از موضوعات کناری انتخاب کنی یا مشکل گوشی را توضیح بدهی.';
+ if(q.includes('راهنما')||q.includes('چه سوال')||q.includes('موضوعات'))return 'می‌توانی درباره باتری، شارژ، نمایشگر، تاچ، برد، دوربین، اسپیکر، میکروفون، آب‌خوردگی، آنتن، وای‌فای و ابزارهای تعمیرات سؤال کنی.';
+ if(q.includes('ممنون')||q.includes('مرسی'))return 'خواهش می‌کنم! اگر سؤال دیگری درباره موبایل داری بپرس.';
+ let best=null,bestScore=0;
+ for(const item of database){
+  let score=0;
+  for(const key of item.keys){const k=normalize(key);if(k&&q.includes(k))score+=Math.max(2,k.length);}
+  if(score>bestScore){bestScore=score;best=item;}
+ }
+ if(best&&bestScore>=2)return best.answer+'\n\nاگر مدل گوشی و نشانه دقیق مشکل را هم بنویسی، بهتر راهنمایی‌ات می‌کنم.';
+ return 'متوجه سؤال نشدم؛ هنوز این موضوع در پایگاه دانش آفلاین من ثبت نشده است.\n\nلطفاً مشکل را با چند کلمه ساده‌تر بنویس؛ مثلاً «گوشی شارژ نمی‌شود» یا از موضوعات آموزشی استفاده کن.';
+}
+function send(question){
+ const q=question.trim();if(!q)return;
+ addMessage(q,'user');addMessage(reply(q),'bot');input.value='';input.focus();
+}
+function welcome(){
+ chat.innerHTML='';
+ addMessage('سلام! به موبایل‌یار خوش آمدی. 📱\nمن بدون اینترنت و بدون API کار می‌کنم. یک موضوع آموزشی انتخاب کن یا سؤال خودت را بنویس.','bot');
+}
+document.getElementById('form').addEventListener('submit',event=>{event.preventDefault();send(input.value);});
+document.getElementById('clear').addEventListener('click',welcome);
+const topicsBox=document.getElementById('topics');
+for(const [label,question] of topics){
+ const button=document.createElement('button');button.type='button';button.className='topic';button.textContent=label;
+ button.addEventListener('click',()=>send(question));topicsBox.appendChild(button);
+}
+const suggestions=['گوشی چرا داغ می‌شود؟','فلت چیست؟','اثر انگشت کار نمی‌کند','چرا گوشی روشن نمی‌شود؟'];
+const suggestBox=document.getElementById('suggest');
+for(const question of suggestions){
+ const button=document.createElement('button');button.type='button';button.className='chip';button.textContent=question;
+ button.addEventListener('click',()=>send(question));suggestBox.appendChild(button);
+}
+welcome();
+</script>
+</body>
+</html>
