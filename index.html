@@ -44,7 +44,7 @@ form{display:flex;gap:8px;padding:14px 16px;border-top:1px solid var(--line)}
 input{flex:1;min-width:0;border:1px solid #47627e;background:#0e1b2d;color:white;border-radius:12px;padding:13px;font-size:14px}
 input::placeholder{color:#9db2c9}
 .send{background:linear-gradient(120deg,#18a9a2,#2879d8);border-radius:12px;padding:0 19px;font-weight:bold;border:0}
-.send:hover{filter:brightness(1.12)}
+.send:hover{filter:brightness(1.12)}.send:disabled{opacity:.6;cursor:wait}.topic:active,.chip:active{transform:scale(.97)}
 footer{text-align:center;color:#a7bbd0;font-size:11px;line-height:2;padding:12px;border-top:1px solid var(--line)}
 @media(max-width:700px){body{padding:8px}.app{border-radius:18px}.layout{grid-template-columns:1fr}aside{border-left:0;border-bottom:1px solid var(--line);padding:12px 14px}aside h2{font-size:12px;margin-bottom:8px}.topics{display:flex;flex-wrap:wrap;gap:6px}.topic{width:auto;padding:7px 9px;font-size:11px}.aside-note{display:none}header{padding:15px}.logo{width:46px;height:46px;font-size:24px}#chat{height:43vh;min-height:260px;padding:13px}.msg{max-width:96%;font-size:13px}.bar{padding:10px 12px}form{padding:11px 12px}.send{padding:0 14px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
@@ -66,7 +66,7 @@ footer{text-align:center;color:#a7bbd0;font-size:11px;line-height:2;padding:12px
 <div class="bar"><span>💬 گفت‌وگو با موبایل‌یار</span><button class="clear" id="clear" type="button">گفت‌وگوی جدید ↺</button></div>
 <section id="chat" role="log" aria-live="polite" aria-relevant="additions"></section>
 <div class="suggest-wrap"><p class="suggest-title">سؤال‌های پیشنهادی</p><div class="suggest" id="suggest"></div></div>
-<form id="form"><input id="question" type="text" placeholder="مثلاً چرا گوشی شارژ نمی‌شود؟" autocomplete="off" aria-label="سؤال شما" required><button class="send" type="submit">ارسال ←</button></form>
+<form id="form"><input id="question" type="text" placeholder="مثلاً گوشی A14 شارژ نمی‌شود؛ چه کار کنم؟" autocomplete="off" aria-label="سؤال شما" required><button class="send" type="submit">ارسال ←</button></form>
 </section>
 </div>
 <footer>پروژه برنامه‌نویسی موبایل ۱ | ارائه‌دهنده: پوریا صادق زاده | استاد: ملکشاهی<br>پایگاه دانش داخلی · بدون نیاز به اینترنت یا کلید API</footer>
@@ -110,16 +110,11 @@ const database = [
 {title:'سلام و شروع',keys:['سلام','درود','hello','hi','وقت بخیر'],answer:'سلام! خوش آمدی 📱\nمن موبایل‌یار هستم. درباره مشکل گوشی، قطعات، علائم خرابی و مفاهیم پایه موبایل سؤال بپرس. اگر مدل دقیق گوشی و زمان شروع مشکل را بنویسی، پاسخ مرتبط‌تری می‌دهم.'}
 ];
 const topics=[
-['🔋 باتری','چرا باتری گوشی زود خالی می‌شود؟'],
-['🔌 شارژ','چرا گوشی شارژ نمی‌شود؟'],
-['🖥 نمایشگر','LCD چیست؟'],
-['👆 تاچ','چرا تاچ کار نمی‌کند؟'],
-['📷 دوربین','دوربین گوشی کار نمی‌کند'],
-['🔊 صدا','چرا صدای اسپیکر قطع شده؟'],
-['💧 آب‌خوردگی','اگر گوشی آب خورد چه کنیم؟'],
-['🧰 ابزار','مولتی‌متر چیست؟'],
-['📡 آنتن','چرا گوشی آنتن ندارد؟'],
-['📶 وای‌فای','چرا وای‌فای وصل نمی‌شود؟']
+['🔋 باتری','چرا باتری گوشی زود خالی می‌شود؟'],['🔌 شارژ','چرا گوشی شارژ نمی‌شود؟'],['🖥 نمایشگر','LCD چیست؟'],['👆 تاچ','چرا تاچ کار نمی‌کند؟'],
+['📷 دوربین','دوربین گوشی کار نمی‌کند'],['🔊 اسپیکر','چرا صدای اسپیکر قطع شده؟'],['🎙 میکروفون','میکروفون گوشی کار نمی‌کند'],['💧 آب‌خوردگی','اگر گوشی آب خورد چه کنیم؟'],
+['🧰 ابزار','مولتی‌متر چیست؟'],['📡 آنتن','چرا گوشی آنتن ندارد؟'],['📶 وای‌فای','چرا وای‌فای وصل نمی‌شود؟'],['🔵 بلوتوث','بلوتوث وصل نمی‌شود'],
+['🔐 اثر انگشت','اثر انگشت کار نمی‌کند'],['🌡 داغی','چرا گوشی داغ می‌شود؟'],['💾 حافظه','حافظه گوشی پر شده'],['🔄 ریستارت','چرا گوشی خودبه‌خود ریستارت می‌شود؟'],
+['🪛 فلت','فلت گوشی چیست؟'],['🧩 برد','برد اصلی گوشی چیست؟'],['🔔 اعلان','اعلان‌ها نمایش داده نمی‌شوند'],['📲 مدل گوشی','چطور مدل دقیق گوشی را پیدا کنم؟']
 ];
 const chat=document.getElementById('chat');
 const input=document.getElementById('question');
@@ -132,8 +127,14 @@ function normalize(value){
   .replace(/[^\p{L}\p{N}\s]/gu,' ')
   .replace(/\s+/g,' ').trim();
 }
-const stopWords=new Set(['از','به','با','برای','که','را','رو','در','این','اون','آن','یک','من','منو','گوشی','موبایل','چرا','چطور','چی','چه','است','هست','شد','شده','می','کنه','کند','نمی','نمیشه','نمی‌شود']);
-let lastMatched=null;
+const stopWords=new Set(['از','به','با','برای','که','را','رو','در','این','اون','آن','یک','من','منو','گوشی','موبایل','چرا','چطور','چی','چه','است','هست','شد','شده','می','کنه','کند','نمی','نمیشه','نمی‌شود','دارم','داره','کردم','کرده','بعد','روی','هم','همه','فقط']);
+let lastMatched=null,lastDevice='',lastQuestion='';
+function detectDevice(value){
+ const q=String(value||'').toLowerCase();
+ const patterns=[/\b(iphone\s?\d{1,2}(?:\s?(?:pro|max|plus|mini))?)\b/i,/\b(گلکسی\s?[a-z]\s?\d{1,2})\b/i,/\b(ردمی\s?(?:نوت\s?)?\d{1,2}(?:\s?پرو)?)\b/i,/\b(poco\s?[a-zmfx]\s?\d{1,2})\b/i,/\b([a-z]\d{2,3})\b/i];
+ for(const p of patterns){const m=q.match(p);if(m)return m[1].toUpperCase();}
+ return '';
+}
 function addMessage(message,type){
  const el=document.createElement('div');el.className='msg '+type;
  const label=document.createElement('span');label.className='name';label.textContent=type==='bot'?'🤖 موبایل‌یار':'👤 شما';
@@ -156,42 +157,53 @@ function scoreItem(q,item){
 function reply(question){
  const q=normalize(question);
  if(!q)return 'لطفاً سؤال خودت را بنویس.';
+ const device=detectDevice(question);
+ if(device)lastDevice=device;
  if(/^(سلام|درود|hi|hello|وقت بخیر)$/.test(q))return database[database.length-1].answer;
+ if(/^(مرسی|ممنون|سپاس|خیلی ممنون)$/.test(q))return 'خواهش می‌کنم! اگر مدل گوشی و نشانه دقیق مشکل را بگویی، بهتر راهنمایی‌ات می‌کنم.';
  if(q.includes('راهنما')||q.includes('موضوعات')||q.includes('چه چیز')||q.includes('چه سوال')){
-  return 'می‌توانی درباره این موضوع‌ها سؤال کنی: باتری و شارژ، LCD و تاچ، روشن نشدن، داغی، دوربین، اسپیکر و میکروفون، آب‌خوردگی، اثر انگشت، آنتن، وای‌فای، حافظه، نرم‌افزار، مولتی‌متر، هویه، فلت و برد.\n\nنمونه: «گوشی سامسونگ A14 شارژ نمی‌شود و علامت شارژ هم نمی‌آید».';
+  return 'می‌توانی درباره باتری، شارژ، LCD و تاچ، روشن نشدن، داغی، دوربین، صدا، آب‌خوردگی، اثر انگشت، آنتن، وای‌فای، حافظه، نرم‌افزار و ابزارهای تعمیر سؤال کنی.\n\nنمونه: «گوشی سامسونگ A14 بعد از تعویض LCD تصویر دارد ولی تاچ کار نمی‌کند».';
  }
- if(/ممنون|مرسی|سپاس/.test(q))return 'خواهش می‌کنم! اگر مدل گوشی و نشانه دقیق مشکل را بگویی، بهتر راهنمایی‌ات می‌کنم.';
  if(/بیشتر توضیح|ادامه بده|متوجه نشدم|یعنی چی|بیشتر بگو/.test(q)&&lastMatched)return lastMatched.answer+'\n\nاگر منظورت بخش خاصی است، همان قسمت را نام ببر تا دقیق‌تر توضیح بدهم.';
- let best=null,bestScore=0;
+ if(device&&q.split(' ').length<=3&&!database.some(item=>scoreItem(q,item)>=5)){
+  return 'مدل گوشی را ثبت کردم: '+device+'. حالا بگو دقیقاً چه مشکلی دارد؟ مثلاً شارژ نمی‌شود، آنتن ندارد، تصویر نمی‌دهد یا تاچ کار نمی‌کند.';
+ }
+ let best=null,bestScore=0,second=null,secondScore=0;
  for(const item of database){
   const score=scoreItem(q,item);
-  if(score>bestScore){bestScore=score;best=item;}
+  if(score>bestScore){second=best;secondScore=bestScore;bestScore=score;best=item;}
+  else if(score>secondScore){second=item;secondScore=score;}
  }
  if(best&&bestScore>=5){
-  lastMatched=best;
-  return 'موضوع تشخیص‌داده‌شده: '+best.title+'\n\n'+best.answer+'\n\nبرای راهنمایی دقیق‌تر، مدل کامل گوشی و اینکه مشکل از چه زمانی شروع شده را بنویس.';
+  lastMatched=best;lastQuestion=question;
+  let answer='موضوع تشخیص‌داده‌شده: '+best.title+'\n\n'+best.answer;
+  if(lastDevice)answer+='\n\nمدل ثبت‌شده: '+lastDevice+'.';
+  if(second&&secondScore>=bestScore*.72&&second.title!==best.title){
+   answer+='\n\nممکن است این موضوع هم مرتبط باشد: '+second.title+'. اگر منظورت آن است، نامش را بنویس.';
+  }
+  answer+='\n\nبرای دقیق‌تر شدن تشخیص، بگو مشکل از چه زمانی شروع شده و آیا قبلش ضربه، آب‌خوردگی، آپدیت یا تعویض قطعه داشته‌ای؟';
+  return answer;
  }
- const words=q.split(' ').filter(w=>w.length>2&&!stopWords.has(w));
+ if(lastDevice&&q.split(' ').length<7){
+  return 'مدل گوشی '+lastDevice+' است. برای راهنمایی دقیق‌تر، نشانه مشکل را هم بنویس؛ مثلاً «شارژ نمی‌شود»، «روی لوگو می‌ماند» یا «آنتن ندارد».';
+ }
  const related=database.map(item=>({item,score:scoreItem(q,item)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,3);
- if(related.length){
-  return 'برای اینکه اشتباه راهنمایی‌ات نکنم، منظورت دقیقاً کدام مورد است؟\n'+related.map((x,i)=>(i+1)+') '+x.item.title).join('\n')+'\n\nیا مشکل را با یک جمله کامل‌تر توضیح بده.';
- }
- return 'این سؤال هنوز در پایگاه دانش آفلاین من ثبت نشده است.\n\nبرای اینکه بهتر متوجه شوم، لطفاً این سه مورد را بنویس:\n۱) مدل دقیق گوشی چیست؟\n۲) دقیقاً چه اتفاقی می‌افتد یا چه پیامی می‌بینی؟\n۳) مشکل از چه زمانی شروع شده؛ مثلاً بعد از ضربه، آب‌خوردگی، آپدیت یا تعویض قطعه؟\n\nمی‌توانی از موضوعات آموزشی کنار صفحه هم استفاده کنی.';
+ if(related.length)return 'برای اینکه اشتباه راهنمایی‌ات نکنم، منظورت دقیقاً کدام مورد است؟\n'+related.map((x,i)=>(i+1)+') '+x.item.title).join('\n')+'\n\nیا مشکل را با یک جمله کامل‌تر توضیح بده.';
+ return 'این سؤال هنوز در پایگاه دانش آفلاین من ثبت نشده است.\n\nلطفاً این موارد را بنویس:\n۱) مدل دقیق گوشی چیست؟\n۲) دقیقاً چه اتفاقی می‌افتد یا چه پیامی می‌بینی؟\n۳) مشکل از چه زمانی شروع شده؟\n۴) قبل از شروع مشکل، گوشی ضربه خورده، خیس شده، آپدیت شده یا قطعه‌ای تعویض شده؟\n\nبا همین اطلاعات می‌توانم موضوع را بهتر تشخیص بدهم.';
 }
 async function send(question){
  const q=question.trim();if(!q)return;
  addMessage(q,'user');input.value='';input.focus();
  const sendButton=document.querySelector('.send');
  sendButton.disabled=true;sendButton.textContent='...';
- await new Promise(resolve=>setTimeout(resolve,180));
- const answer=reply(q);
- addMessage(answer,'bot');
- sendButton.disabled=false;sendButton.textContent='ارسال ←';
+ try{await new Promise(resolve=>setTimeout(resolve,120));addMessage(reply(q),'bot');}
+ catch(error){addMessage('در پردازش سؤال مشکلی پیش آمد. لطفاً سؤال را کوتاه‌تر و واضح‌تر بنوی.','bot');}
+ finally{sendButton.disabled=false;sendButton.textContent='ارسال ←';}
 }
 function welcome(){
  chat.innerHTML='';
- conversation.length=0;
- addMessage('سلام! به موبایل‌یار خوش آمدی. 📱\\nمن بدون اینترنت هم کار می‌کنم. درباره مشکل گوشی سؤال بپرس؛ برای پاسخ دقیق‌تر مدل گوشی و نشانه‌های مشکل را هم بنویس.','bot');
+ lastMatched=null;lastDevice='';lastQuestion='';
+ addMessage('سلام! به موبایل‌یار خوش آمدی. 📱\nمن بدون اینترنت هم کار می‌کنم. مدل گوشی و نشانه مشکل را بنویس تا راهنمایی‌ات کنم.','bot');
 }
 document.getElementById('form').addEventListener('submit',event=>{event.preventDefault();send(input.value);});
 document.getElementById('clear').addEventListener('click',welcome);
@@ -200,7 +212,7 @@ for(const [label,question] of topics){
  const button=document.createElement('button');button.type='button';button.className='topic';button.textContent=label;
  button.addEventListener('click',()=>send(question));topicsBox.appendChild(button);
 }
-const suggestions=['گوشی چرا داغ می‌شود؟','فلت چیست؟','اثر انگشت کار نمی‌کند','چرا گوشی روشن نمی‌شود؟'];
+const suggestions=['گوشی چرا داغ می‌شود؟','بعد از تعویض LCD تاچ کار نمی‌کند','اثر انگشت کار نمی‌کند','گوشی روی لوگو می‌ماند','گوشی آنتن ندارد'];
 const suggestBox=document.getElementById('suggest');
 for(const question of suggestions){
  const button=document.createElement('button');button.type='button';button.className='chip';button.textContent=question;
