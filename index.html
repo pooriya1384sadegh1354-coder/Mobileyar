@@ -54,7 +54,7 @@ footer{text-align:center;color:#a7bbd0;font-size:11px;line-height:2;padding:12px
 <main class="app">
 <header>
 <div class="logo" aria-hidden="true">📱</div>
-<div><h1>موبایل‌یار</h1><p><span class="status"></span>دستیار آموزشی تعمیرات موبایل · فعال به‌صورت آفلاین</p></div>
+<div><h1>موبایل‌یار</h1><p><span class="status"></span>دستیار هوشمند تعمیرات موبایل · آنلاین با پشتیبان آفلاین</p></div>
 </header>
 <div class="layout">
 <aside>
@@ -69,7 +69,7 @@ footer{text-align:center;color:#a7bbd0;font-size:11px;line-height:2;padding:12px
 <form id="form"><input id="question" type="text" placeholder="مثلاً چرا گوشی شارژ نمی‌شود؟" autocomplete="off" aria-label="سؤال شما" required><button class="send" type="submit">ارسال ←</button></form>
 </section>
 </div>
-<footer>پروژه برنامه‌نویسی موبایل ۱ | ارائه‌دهنده: پوریا صادق زاده | استاد: ملکشاهی<br>نسخه آفلاین · بدون نیاز به API یا کلید دسترسی</footer>
+<footer>پروژه برنامه‌نویسی موبایل ۱ | ارائه‌دهنده: پوریا صادق زاده | استاد: ملکشاهی<br>پاسخ‌گویی هوشمند با پشتیبان آفلاین · کلید API در سرور امن نگهداری می‌شود</footer>
 </main>
 <script>
 'use strict';
@@ -134,13 +134,36 @@ function reply(question){
  if(best&&bestScore>=2)return best.answer+'\n\nاگر مدل گوشی و نشانه دقیق مشکل را هم بنویسی، بهتر راهنمایی‌ات می‌کنم.';
  return 'متوجه سؤال نشدم؛ هنوز این موضوع در پایگاه دانش آفلاین من ثبت نشده است.\n\nلطفاً مشکل را با چند کلمه ساده‌تر بنویس؛ مثلاً «گوشی شارژ نمی‌شود» یا از موضوعات آموزشی استفاده کن.';
 }
-function send(question){
+const API_URL = ''; // آدرس Worker پس از راه‌اندازی توسط مدیر پروژه اینجا قرار می‌گیرد.
+const conversation = [];
+async function send(question){
  const q=question.trim();if(!q)return;
- addMessage(q,'user');addMessage(reply(q),'bot');input.value='';input.focus();
+ addMessage(q,'user');input.value='';input.focus();
+ const sendButton=document.querySelector('.send');
+ sendButton.disabled=true;sendButton.textContent='...';
+ let answer='';
+ if(API_URL){
+  try{
+   const response=await fetch(API_URL,{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({message:q,history:conversation.slice(-8)})
+   });
+   if(!response.ok)throw new Error('API request failed');
+   const data=await response.json();
+   if(!data.reply)throw new Error('Empty AI response');
+   answer=data.reply;
+  }catch(error){
+   answer=reply(q)+'\\n\\n(ارتباط هوشمند برقرار نشد؛ پاسخ آفلاین نمایش داده شد.)';
+  }
+ }else{answer=reply(q);}
+ conversation.push({role:'user',text:q},{role:'assistant',text:answer});
+ addMessage(answer,'bot');
+ sendButton.disabled=false;sendButton.textContent='ارسال ←';
 }
 function welcome(){
  chat.innerHTML='';
- addMessage('سلام! به موبایل‌یار خوش آمدی. 📱\nمن بدون اینترنت و بدون API کار می‌کنم. یک موضوع آموزشی انتخاب کن یا سؤال خودت را بنویس.','bot');
+ conversation.length=0;
+ addMessage('سلام! به موبایل‌یار خوش آمدی. 📱\\nمی‌توانی سؤال تخصصی خودت را بنویسی؛ در صورت در دسترس نبودن هوش مصنوعی، پاسخ‌های آفلاین فعال می‌مانند.','bot');
 }
 document.getElementById('form').addEventListener('submit',event=>{event.preventDefault();send(input.value);});
 document.getElementById('clear').addEventListener('click',welcome);
